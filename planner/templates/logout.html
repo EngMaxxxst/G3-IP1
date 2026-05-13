@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logout - Study Planner</title>
+
+    <link rel="stylesheet" href="{% static 'css/logout.css' %}" />
+  </head>
+
+  <body>
+    <div class="logout-container">
+      <div class="logout-card">
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/1828/1828479.png"
+          alt="Logout Icon"
+        />
+
+        <h1>Logout Successful</h1>
+
+        <p>You have successfully logged out from the Study Planner System.</p>
+
+        <div class="button-group">
+          <a href="{% url 'login' %}" class="login-btn"> Login Again </a>
+          <a href="{% url 'index' %}" class="home-btn"> Go to Home </a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

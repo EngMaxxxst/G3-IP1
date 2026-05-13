@@ -1,0 +1,130 @@
+<!-- dashboard.html -->
+
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Dashboard - CHPRS</title>
+
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>Study Planner</h2>
+
+      <ul>
+        <li>
+          <a href="{% url 'dashboard' %}"> Dashboard </a>
+        </li>
+
+        <li>
+          <a href="{% url 'study_tasks' %}"> Study Tasks </a>
+        </li>
+
+        <li>
+          <a href="{% url 'academic_progress' %}"> Academic Progress </a>
+        </li>
+
+        <li>
+          <a href="{% url 'subjects' %}"> Subjects </a>
+        </li>
+
+        <li>
+          <a href="{% url 'profile' %}"> Profile </a>
+        </li>
+
+        <li>
+          <a href="{% url 'logout' %}"> Logout </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Topbar -->
+      <div class="topbar">
+        <h1>Dashboard</h1>
+
+        <div class="user-info">Welcome, {{ request.user.username }}</div>
+      </div>
+
+      <!-- Cards -->
+      <div class="cards">
+        <div class="card">
+          <h2>{{ total_tasks }}</h2>
+          <p>Total Tasks</p>
+        </div>
+
+        <div class="card">
+          <h2>{{ pending_tasks }}</h2>
+          <p>Pending Tasks</p>
+        </div>
+
+        <div class="card">
+          <h2>{{ completed_tasks }}</h2>
+          <p>Completed Tasks</p>
+        </div>
+
+        <div class="card">
+          <h2>{{ academic_progress }}%</h2>
+          <p>Academic Progress</p>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-section">
+        <h2>Recent Study Tasks</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Task Title</th>
+
+              <th>Subject</th>
+
+              <th>Deadline</th>
+
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for task in tasks %}
+
+            <tr>
+              <td>{{ task.title }}</td>
+
+              <td>{{ task.subject }}</td>
+
+              <td>{{ task.deadline }}</td>
+
+              {% if task.status == 'Pending' %}
+
+              <td class="pending">{{ task.status }}</td>
+
+              {% else %}
+
+              <td class="completed">{{ task.status }}</td>
+
+              {% endif %}
+            </tr>
+
+            {% empty %}
+
+            <tr>
+              <td colspan="4">No tasks available</td>
+            </tr>
+
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,113 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Edit Subject - Study Planner</title>
+
+    <link rel="stylesheet" href="{% static 'css/edit_subject.css' %}" />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>Study Planner</h2>
+
+      <ul>
+        <li>
+          <a href="{% url 'dashboard' %}"> Dashboard </a>
+        </li>
+
+        <li>
+          <a href="{% url 'study_tasks' %}"> Study Tasks </a>
+        </li>
+
+        <li>
+          <a href="{% url 'academic_progress' %}"> Academic Progress </a>
+        </li>
+
+        <li>
+          <a href="{% url 'subjects' %}" class="active"> Subjects </a>
+        </li>
+
+        <li>
+          <a href="{% url 'profile' %}"> Profile </a>
+        </li>
+
+        <li>
+          <a href="{% url 'logout' %}"> Logout </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Topbar -->
+      <div class="topbar">
+        <h1>Edit Subject</h1>
+      </div>
+
+      <!-- Edit Subject Form -->
+      <div class="subject-container">
+        <form method="POST">
+          {% csrf_token %}
+
+          <!-- SUBJECT NAME -->
+          <div class="form-group">
+            <label> Subject Name </label>
+
+            <input
+              type="text"
+              name="subject_name"
+              value="{{ subject.subject_name }}"
+              required
+            />
+          </div>
+
+          <!-- SUBJECT CODE -->
+          <div class="form-group">
+            <label> Subject Code </label>
+
+            <input
+              type="text"
+              name="subject_code"
+              value="{{ subject.subject_code }}"
+              required
+            />
+          </div>
+
+          <!-- INSTRUCTOR -->
+          <div class="form-group">
+            <label> Instructor </label>
+
+            <input
+              type="text"
+              name="instructor"
+              value="{{ subject.instructor }}"
+              required
+            />
+          </div>
+
+          <!-- DESCRIPTION -->
+          <div class="form-group">
+            <label> Description </label>
+
+            <textarea name="description">{{ subject.description }}</textarea>
+          </div>
+
+          <!-- BUTTONS -->
+          <div class="button-group">
+            <button type="submit" class="update-btn">Save Changes</button>
+
+            <a href="{% url 'subjects' %}">
+              <button type="button" class="cancel-btn">Cancel</button>
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

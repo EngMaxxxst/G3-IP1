@@ -1,0 +1,114 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home - CHPRS</title>
+
+    <link rel="stylesheet" href="{% static 'css/index.css' %}" />
+  </head>
+
+  <body>
+    <!-- Navigation Bar -->
+    <header>
+      <nav class="navbar">
+        <div class="logo">CHPRS</div>
+
+        <ul class="nav-links">
+          <li><a href="{% url 'index' %}">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="{% url 'login' %}">Login</a></li>
+          <li>
+            <a href="{% url 'register' %}" class="register-btn">Register</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Web-Based Study Planner with Academic Progress Tracking System</h1>
+
+        <p>
+          Manage your study schedules, organize academic tasks, track deadlines,
+          monitor learning progress, and improve overall academic performance
+          through one efficient and user-friendly web-based platform.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="{% url 'register' %}" class="btn-primary">Get Started</a>
+          <a href="{% url 'login' %}" class="btn-secondary">Login</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png"
+          alt="Study Planner"
+        />
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+      <h2>Features</h2>
+
+      <div class="feature-container">
+        <div class="feature-card">
+          <h3>Task Management</h3>
+          <p>Manage study tasks, schedules, and deadlines efficiently.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Academic Tracking</h3>
+          <p>Track grades, scores, and academic performance easily.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Progress Monitoring</h3>
+          <p>Monitor completed tasks and learning progress regularly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+      <div class="about-content">
+        <h2>About</h2>
+
+        <p>
+          The Web-Based Study Planner with Academic Progress Tracking System is
+          an academic management platform designed to assist students in
+          organizing their study schedules, academic tasks, and learning
+          activities through a centralized web-based environment.
+        </p>
+
+        <p>
+          The system provides functionalities for task management, deadline
+          monitoring, academic performance recording, and progress tracking to
+          help students improve productivity, maintain organization, and enhance
+          overall academic performance.
+        </p>
+
+        <p>
+          Through the integration of digital planning and monitoring tools, the
+          platform promotes effective time management, responsible study habits,
+          and continuous academic development among students.
+        </p>
+
+        <p>
+          This project is developed using HTML, CSS, and Django for educational,
+          academic, and research purposes.
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2026 CHPRS | All Rights Reserved</p>
+    </footer>
+  </body>
+</html>

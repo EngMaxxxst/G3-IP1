@@ -1,0 +1,120 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Academic Progress - Study Planner</title>
+
+    <link rel="stylesheet" href="{% static 'css/academic_progress.css' %}" />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>Study Planner</h2>
+
+      <ul>
+        <li>
+          <a href="{% url 'dashboard' %}"> Dashboard </a>
+        </li>
+
+        <li>
+          <a href="{% url 'study_tasks' %}"> Study Tasks </a>
+        </li>
+
+        <li>
+          <a href="{% url 'academic_progress' %}" class="active">
+            Academic Progress
+          </a>
+        </li>
+
+        <li>
+          <a href="{% url 'subjects' %}"> Subjects </a>
+        </li>
+
+        <li>
+          <a href="{% url 'profile' %}"> Profile </a>
+        </li>
+
+        <li>
+          <a href="{% url 'logout' %}"> Logout </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Topbar -->
+      <div class="topbar">
+        <h1>Academic Progress</h1>
+      </div>
+
+      <!-- Progress Summary Cards -->
+      <div class="cards">
+        <div class="card">
+          <h2>{{ overall_progress }}%</h2>
+
+          <p>Overall Progress</p>
+        </div>
+
+        <div class="card">
+          <h2>{{ total_subjects }}</h2>
+
+          <p>Total Subjects</p>
+        </div>
+      </div>
+
+      <!-- Academic Progress Table -->
+      <div class="table-container">
+        <h2>Student Academic Records</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Subject</th>
+
+              <th>Study Progress</th>
+
+              <th>Total of Studies</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for subject, data in subjects.items %}
+
+            <tr>
+              <td>{{ subject }}</td>
+
+              {% if data.progress == 'Completed' %}
+
+              <td class="excellent">{{ data.progress }}</td>
+
+              {% elif data.progress == 'Pending' %}
+
+              <td class="good">{{ data.progress }}</td>
+
+              {% else %}
+
+              <td class="improve">{{ data.progress }}</td>
+
+              {% endif %}
+
+              <td>{{ data.completed }}/{{ data.total }}</td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+              <td colspan="3">No academic records available</td>
+            </tr>
+
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

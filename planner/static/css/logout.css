@@ -1,0 +1,83 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to right, #4e54c8, #8f94fb);
+}
+
+/* Logout Container */
+.logout-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Logout Card */
+.logout-card {
+  background: white;
+  width: 420px;
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.logout-card img {
+  width: 90px;
+  margin-bottom: 20px;
+}
+
+.logout-card h1 {
+  color: #4e54c8;
+  margin-bottom: 15px;
+}
+
+.logout-card p {
+  color: gray;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* Buttons */
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.login-btn,
+.home-btn {
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.login-btn {
+  background: #4e54c8;
+  color: white;
+}
+
+.login-btn:hover {
+  background: #3d42a4;
+}
+
+.home-btn {
+  background: #e9ecff;
+  color: #4e54c8;
+}
+
+.home-btn:hover {
+  background: #d8ddff;
+}

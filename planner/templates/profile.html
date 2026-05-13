@@ -1,0 +1,275 @@
+<!-- profile.html -->
+
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>User Profile - Study Planner</title>
+
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}" />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>Study Planner</h2>
+
+      <ul>
+        <li>
+          <a href="{% url 'dashboard' %}"> Dashboard </a>
+        </li>
+
+        <li>
+          <a href="{% url 'study_tasks' %}"> Study Tasks </a>
+        </li>
+
+        <li>
+          <a href="{% url 'academic_progress' %}"> Academic Progress </a>
+        </li>
+
+        <li>
+          <a href="{% url 'subjects' %}"> Subjects </a>
+        </li>
+
+        <li>
+          <a href="{% url 'profile' %}" class="active"> Profile </a>
+        </li>
+
+        <li>
+          <a href="{% url 'logout' %}"> Logout </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Topbar -->
+      <div class="topbar">
+        <h1>User Profile</h1>
+      </div>
+
+      <!-- Profile Card -->
+      <div class="profile-card">
+        <form
+          method="POST"
+          enctype="multipart/form-data"
+          style="
+            width: 100%;
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            align-items: flex-start;
+          "
+        >
+          {% csrf_token %}
+
+          <!-- LEFT SIDE -->
+          <div class="profile-image">
+            {% if profile.profile_picture %}
+
+            <img
+              src="{{ profile.profile_picture.url }}"
+              alt="Profile Picture"
+            />
+
+            {% else %}
+
+            <img
+              src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+              alt="Profile Picture"
+            />
+
+            {% endif %}
+
+            <br /><br />
+
+            <input type="file" name="profile_picture" accept="image/*" />
+          </div>
+
+          <!-- RIGHT SIDE -->
+          <div class="profile-info">
+            <!-- HEADER -->
+            <h2>
+              {{ profile.first_name }} {{ profile.middle_name|default:'' }}
+              {{profile.last_name }} {{ profile.suffix|default:'' }}
+            </h2>
+
+            <p>{{ profile.course }}</p>
+
+            <!-- FIRST NAME -->
+            <div class="info-group">
+              <label>First Name</label>
+
+              <input
+                type="text"
+                name="first_name"
+                value="{{ profile.first_name }}"
+                required
+              />
+            </div>
+
+            <!-- MIDDLE NAME OPTIONAL -->
+            <div class="info-group">
+              <label> Middle Name (Optional) </label>
+
+              <input
+                type="text"
+                name="middle_name"
+                value="{{ profile.middle_name }}"
+              />
+            </div>
+
+            <!-- LAST NAME -->
+            <div class="info-group">
+              <label>Last Name</label>
+
+              <input
+                type="text"
+                name="last_name"
+                value="{{ profile.last_name }}"
+                required
+              />
+            </div>
+
+            <!-- SUFFIX OPTIONAL -->
+            <div class="info-group">
+              <label> Suffix (Optional) </label>
+
+              <input
+                type="text"
+                name="suffix"
+                value="{{ profile.suffix }}"
+                placeholder="Jr., Sr., III, etc."
+              />
+            </div>
+
+            <!-- USERNAME -->
+            <div class="info-group">
+              <label>Username</label>
+
+              <input
+                type="text"
+                name="username"
+                value="{{ request.user.username }}"
+                required
+              />
+            </div>
+
+            <!-- EMAIL -->
+            <div class="info-group">
+              <label>Email</label>
+
+              <input
+                type="email"
+                name="email"
+                value="{{ request.user.email }}"
+                required
+              />
+            </div>
+
+            <!-- COURSE -->
+            <div class="info-group">
+              <label>Course</label>
+
+              <input
+                type="text"
+                name="course"
+                value="{{ profile.course }}"
+                required
+              />
+            </div>
+
+            <!-- BIRTHDAY -->
+            <div class="info-group">
+              <label>Birthday</label>
+
+              <!-- REAL DATE INPUT -->
+              <input
+                type="date"
+                name="birthday"
+                value="{{ profile.birthday|date:'Y-m-d' }}"
+                required
+              />
+            </div>
+
+            <!-- YEAR LEVEL -->
+            <div class="info-group">
+
+  <label>Year Level</label>
+
+  <select name="year_level" required>
+
+    <option value="1st Year"
+      {% if '1st' in profile.year_level %}
+      selected
+      {% endif %}>
+
+      1st Year
+
+    </option>
+
+    <option value="2nd Year"
+      {% if '2nd' in profile.year_level %}
+      selected
+      {% endif %}>
+
+      2nd Year
+
+    </option>
+
+    <option value="3rd Year"
+      {% if '3rd' in profile.year_level %}
+      selected
+      {% endif %}>
+
+      3rd Year
+
+    </option>
+
+    <option value="4th Year"
+      {% if '4th' in profile.year_level %}
+      selected
+      {% endif %}>
+
+      4th Year
+
+    </option>
+
+  </select>
+
+</div>
+
+            <!-- CHANGE PASSWORD -->
+            <div class="info-group">
+              <label> Change Password </label>
+
+              <input
+                type="password"
+                name="password"
+                placeholder="Enter new password"
+              />
+            </div>
+
+            <!-- CONFIRM PASSWORD -->
+            <div class="info-group">
+              <label> Confirm Password </label>
+
+              <input
+                type="password"
+                name="confirm_password"
+                placeholder="Confirm new password"
+              />
+            </div>
+
+            <!-- BUTTON -->
+            <button type="submit" class="save-btn">Update Profile</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

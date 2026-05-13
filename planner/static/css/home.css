@@ -1,0 +1,194 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f5f7ff;
+  color: #333;
+}
+
+/* Navigation */
+header {
+  background: #4e54c8;
+  padding: 15px 50px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #dcdcff;
+}
+
+.register-btn {
+  background: white;
+  color: #4e54c8 !important;
+  padding: 8px 15px;
+  border-radius: 5px;
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 80px 10%;
+  flex-wrap: wrap;
+}
+
+.hero-text {
+  max-width: 550px;
+}
+
+.hero-text h1 {
+  font-size: 45px;
+  color: #4e54c8;
+  margin-bottom: 20px;
+}
+
+.hero-text p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.btn-primary,
+.btn-secondary {
+  text-decoration: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.btn-primary {
+  background: #4e54c8;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #3d42a4;
+}
+
+.btn-secondary {
+  background: white;
+  color: #4e54c8;
+  border: 2px solid #4e54c8;
+}
+
+.btn-secondary:hover {
+  background: #4e54c8;
+  color: white;
+}
+
+.hero-image img {
+  width: 350px;
+}
+
+/* Features Section */
+.features {
+  padding: 70px 10%;
+  text-align: center;
+}
+
+.features h2 {
+  font-size: 35px;
+  color: #4e54c8;
+  margin-bottom: 40px;
+}
+
+.feature-container {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.feature-card {
+  background: white;
+  width: 300px;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+}
+
+.feature-card h3 {
+  color: #4e54c8;
+  margin-bottom: 15px;
+}
+
+/* About Section */
+.about {
+  padding: 70px 10%;
+  background: white;
+}
+
+.about-content {
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+.about-content h2 {
+  font-size: 35px;
+  color: #4e54c8;
+  margin-bottom: 25px;
+}
+
+.about-content p {
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+/* Footer */
+footer {
+  background: #4e54c8;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 50px;
+}

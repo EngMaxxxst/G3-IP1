@@ -1,0 +1,73 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - CHPRS</title>
+
+    <link rel="stylesheet" href="{% static 'css/register.css' %}" />
+  </head>
+
+  <body>
+    <div class="register-container">
+      <h1>Create Account</h1>
+      <p>Register to access the Study Planner System</p>
+
+      <form action="" method="POST">
+        {% csrf_token %}
+
+        <div class="input-group">
+          <label>Username</label>
+          <input
+            type="text"
+            name="username"
+            placeholder="Enter username"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label>Email</label>
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <input
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label>Confirm Password</label>
+          <input
+            type="password"
+            name="confirm_password"
+            placeholder="Confirm your password"
+            required
+          />
+        </div>
+
+        <button type="submit" class="register-btn">REGISTER</button>
+      </form>
+
+      <p style="color: red">{{ error }}</p>
+
+      <div class="extra-links">
+        <p>
+          Already have an account?
+          <a href="{% url 'login' %}">Login Here</a>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

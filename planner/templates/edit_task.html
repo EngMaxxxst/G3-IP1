@@ -1,0 +1,188 @@
+<!-- edit_task.html -->
+
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Edit Task - Study Planner</title>
+
+    <link rel="stylesheet" href="{% static 'css/edit_task.css' %}" />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>Study Planner</h2>
+
+      <ul>
+        <li>
+          <a href="{% url 'dashboard' %}"> Dashboard </a>
+        </li>
+
+        <li>
+          <a href="{% url 'study_tasks' %}" class="active"> Study Tasks </a>
+        </li>
+
+        <li>
+          <a href="{% url 'academic_progress' %}"> Academic Progress </a>
+        </li>
+
+        <li>
+          <a href="{% url 'subjects' %}"> Subjects </a>
+        </li>
+
+        <li>
+          <a href="{% url 'profile' %}"> Profile </a>
+        </li>
+
+        <li>
+          <a href="{% url 'logout' %}"> Logout </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="topbar">
+        <h1>Edit Task</h1>
+      </div>
+
+      <div class="task-container">
+        <form method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <!-- TASK TITLE -->
+          <div class="form-group">
+            <label> Task Title </label>
+
+            <input type="text" name="title" value="{{ task.title }}" required />
+          </div>
+
+          <!-- STUDY GUIDE -->
+          <div class="form-group">
+            <label> Study Guide </label>
+
+            <input
+              type="text"
+              name="study_guide"
+              value="{{ task.study_guide }}"
+            />
+          </div>
+
+          <!-- STUDY GUIDE FILE -->
+          <div class="form-group">
+            <label> Upload Study Guide File </label>
+
+            <input type="file" name="study_guide_file" />
+          </div>
+
+          <!-- SUBJECT -->
+          <div class="form-group">
+            <label> Subject </label>
+
+            <select name="subject" required>
+              {% for subject in subjects %}
+
+              <option
+                value="{{ subject.subject_name }}"
+                {%
+                if
+                task.subject=""
+                ="subject.subject_name"
+                %}
+                selected
+                {%
+                endif
+                %}
+              >
+                {{ subject.subject_name }}
+              </option>
+
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- DESCRIPTION -->
+          <div class="form-group">
+            <label> Description </label>
+
+            <textarea name="description">{{ task.description }}</textarea>
+          </div>
+
+          <!-- DEADLINE -->
+          <div class="form-group">
+            <label> Deadline </label>
+
+            <input
+              type="date"
+              name="deadline"
+              value="{{ task.deadline|date:'Y-m-d' }}"
+              required
+            />
+          </div>
+
+          <!-- STATUS -->
+          <div class="form-group">
+            <label> Status </label>
+
+            <select name="status" required>
+              <option
+                value="Not Started"
+                {%
+                if
+                task.status=""
+                ="Not Started"
+                %}
+                selected
+                {%
+                endif
+                %}
+              >
+                Not Started
+              </option>
+
+              <option
+                value="Pending"
+                {%
+                if
+                task.status=""
+                ="Pending"
+                %}
+                selected
+                {%
+                endif
+                %}
+              >
+                Pending
+              </option>
+
+              <option
+                value="Completed"
+                {%
+                if
+                task.status=""
+                ="Completed"
+                %}
+                selected
+                {%
+                endif
+                %}
+              >
+                Completed
+              </option>
+            </select>
+          </div>
+
+          <!-- BUTTON -->
+          <div class="button-group">
+            <button type="submit" class="update-btn">Update Task</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
